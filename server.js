@@ -1,58 +1,54 @@
-const express = require("express");
-const dotenv = require("dotenv");
-const path = require("path");
+require('dotenv').config()
 
-dotenv.config();
+const express = require('express')
+const app = express()
 
-const app = express();
-const PORT = process.env.PORT || 3000;
 
-// Middleware for JSON parsing
+const port = process.env.PORT;
+const path = require('path');
+
+
+//Json Parsing
 app.use(express.json());
 
-// Custom middleware (bonus)
+//Custom middleware
 app.use((req, res, next) => {
-    console.log(`${req.method} request to ${req.url}`);
+    console.log(`${req.method} request to ${req.url}`)
     next();
-});
+})
 
-// Serve static HTML
-app.use(express.static(path.join(__dirname, "public")));
+//Static html
+app.use(express.static(path.join(__dirname, 'public')));
 
-// GET /
-app.get("/", (req, res) => {
-    res.send("My Week 2 API!");
-});
 
-// POST /user
+app.get('/', (req, res) => {
+    res.send('Welcome to My Week 2 API 🚀')
+})
+
+//Post /user
 app.post("/user", (req, res) => {
     const { name, email } = req.body;
 
     if (!name || !email) {
         return res.status(400).json({
-            error: "Name and email are required"
+            error: "name or email are required"
         });
     }
 
     res.json({
-        message: `Hello, ${name}!`
+        message: `Hello ${name}`
     });
+
 });
 
-// GET /user/:id
-app.get("/user/:id", (req, res) => {
+//Get /user/:id
+app.post("/user/:id", (req, res) => {
     const id = req.params.id;
 
     res.send(`User ${id} profile`);
 });
 
-// Error handling middleware
-app.use((err, req, res, next) => {
-    res.status(500).json({
-        error: "Something went wrong"
-    });
-});
 
-app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
-});
+app.listen(port, () => {
+    console.log(`Example app listening on port ${port}`)
+})
